@@ -5,57 +5,138 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Treelist: Tree Log &amp; Life List</title>
   <meta name="description" content="Treelist is a private tree journal for iPhone. Log the trees around you in a couple of taps, keep a life list, and keep your data to yourself.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Treelist: Tree Log &amp; Life List">
+  <meta property="og:description" content="A private tree journal for iPhone.">
+  <meta property="og:image" content="https://tree-list.com/icon.png">
+  <meta property="og:url" content="https://tree-list.com/">
+  <link rel="canonical" href="https://tree-list.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Apply a saved Light or Dark choice before the page draws, so it doesn't flash.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+    document.documentElement.classList.add("js");
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="/"><img src="/favicon.png" alt="">Treelist</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="/support/">Support</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
-    </nav>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="36" height="36">Treelist</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Appearance">
+        <button type="button" value="auto" aria-pressed="true">Auto</button>
+        <button type="button" value="light" aria-pressed="false">Light</button>
+        <button type="button" value="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <img src="/icon.png" alt="Treelist app icon">
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <img src="/icon.png" alt="Treelist app icon" width="512" height="512">
       <div>
-        <h1>Treelist</h1>
+        <h1 id="title">Treelist</h1>
         <p class="lede">Tree Log &amp; Life List for iPhone</p>
+        <p class="status">Coming soon to the App Store</p>
       </div>
     </section>
 
-    <p>Treelist is a private journal for the trees in your life: your backyard, a family farm, the park down the street. Log a tree in a couple of taps, keep a life list the way birders do, and keep your data to yourself.</p>
-
-    <p class="status">Coming soon to the App Store</p>
+    <p class="prose lede">A private journal for the trees in your life: your backyard, a family farm, the park down the street. Log a tree in a couple of taps, keep a life list the way birders do, and keep your data to yourself.</p>
 
     <h2>What it does</h2>
     <ul class="features">
-      <li><strong>Log a tree in seconds</strong>See the trees most likely to grow where you're standing, tap one, and it's saved with its place on your map. No photo needed.</li>
-      <li><strong>Not sure what it is? Log it anyway</strong>Save it as "Oak ?" or "maybe a pecan." It goes in your Needs ID list, and you can fix it later.</li>
-      <li><strong>Life lists and targets</strong>Life, year, month and place lists, each showing native, non-native and invasive trees, plus targets you haven't found yet.</li>
-      <li><strong>Over 1,400 North American trees</strong>Trees from across the US and Canada, including the ornamental and invasive ones you actually see, with native status for your state or province.</li>
-      <li><strong>Each tree's story</strong>Add photos, measurements and journal entries, and follow a tree through the seasons with reminders to check for flowers, fruit and fall color.</li>
-      <li><strong>Hands-free with Siri</strong>Say "Log a cedar elm in Treelist" and it's saved where you stand.</li>
-      <li><strong>Your data, your way</strong>Export your trees as a spreadsheet, or your photos as a ZIP file, anytime.</li>
+      <li>
+        <h3>Log a tree in seconds</h3>
+        <p>See the trees most likely to grow where you're standing, tap one, and it's saved with its place on your map. No photo needed.</p>
+      </li>
+      <li>
+        <h3>Not sure? Log it anyway</h3>
+        <p>Save it as "Oak ?" or "maybe a pecan." It goes in your Needs ID list, and you can fix it later.</p>
+      </li>
+      <li>
+        <h3>Life lists and targets</h3>
+        <p>Life, year, month and place lists, each showing native, non-native and invasive trees, plus targets you haven't found yet.</p>
+      </li>
+      <li>
+        <h3>Over 1,400 North American trees</h3>
+        <p>Trees from across the US and Canada, including the ornamental and invasive ones you actually see, with native status for your state or province.</p>
+      </li>
+      <li>
+        <h3>Each tree's story</h3>
+        <p>Add photos, measurements and journal entries, and follow a tree through the seasons with reminders to check for flowers, fruit and fall color.</p>
+      </li>
+      <li>
+        <h3>Hands-free with Siri</h3>
+        <p>Say "Log a cedar elm in Treelist" and it's saved where you stand.</p>
+      </li>
+      <li>
+        <h3>Your data, your way</h3>
+        <p>Export your trees as a spreadsheet, or your photos as a ZIP file, anytime.</p>
+      </li>
+      <li>
+        <h3>Easy to read, easy to use</h3>
+        <p>Works with the largest text sizes, VoiceOver and Dark Mode, and every action has a visible button.</p>
+      </li>
     </ul>
 
     <h2>Private by default</h2>
     <p class="note">There's no account, no ads and no tracking. Your trees stay on your iPhone and, if you choose, in your own iCloud. Exact locations never leave your device. <a href="/privacy/">Read the privacy policy</a>.</p>
-
-    <h2>Easy to read, easy to use</h2>
-    <p>Treelist supports the largest text sizes, VoiceOver and Dark Mode, and every action has a visible button.</p>
   </main>
 
-  <footer>
-    <p><a href="/support/">Support</a> · <a href="/privacy/">Privacy Policy</a> · <a href="mailto:support@tree-list.com">support@tree-list.com</a></p>
-    <p>© 2026 Treelist. iPhone and iCloud are trademarks of Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="mailto:support@tree-list.com">support@tree-list.com</a></li>
+      </ul>
+      <p>© 2026 Treelist. iPhone, iCloud and Siri are trademarks of Apple Inc.</p>
+    </div>
   </footer>
+
+  <script>
+    // Light / Dark / Auto switch. "Auto" follows the device's appearance setting.
+    (() => {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme button");
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const metaDefaults = [...metas].map((meta) => meta.content);
+
+      const show = (choice) => {
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === choice)));
+        metas.forEach((meta, i) => {
+          meta.content = choice === "auto" ? metaDefaults[i] : choice === "dark" ? "#000000" : "#ffffff";
+        });
+      };
+
+      const choose = (choice) => {
+        if (choice === "auto") delete root.dataset.theme;
+        else root.dataset.theme = choice;
+        try {
+          if (choice === "auto") localStorage.removeItem("theme");
+          else localStorage.setItem("theme", choice);
+        } catch {}
+        show(choice);
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => choose(button.value)));
+      show(root.dataset.theme ?? "auto");
+    })();
+  </script>
 </body>
 </html>

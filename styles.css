@@ -1,80 +1,124 @@
-/* Treelist website. Relative sizes only, so the browser's text size setting scales everything. */
+/*
+  Treelist website styles.
+  - Sizes are in rem/em only, so the browser's text-size setting scales everything.
+  - Colors use light-dark(): they follow the system appearance, or the Light/Dark
+    choice saved by the switch in the header (set as data-theme on <html>).
+*/
+
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
-  --text: #1c1c1e;
-  --muted: #48484a;
-  --accent: #1f6b3a;
-  --card: #f2f2f7;
-  --line: #d1d1d6;
+
+  --bg: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f2f2f7, #1c1c1e);
+  --text: light-dark(#1c1c1e, #f2f2f7);
+  --muted: light-dark(#48484a, #c7c7cc);
+  --line: light-dark(#d1d1d6, #3a3a3c);
+  --accent: light-dark(#1f6b3a, #7fd197);
+  --accent-text: light-dark(#ffffff, #000000);
+
+  --radius: 1rem;
+  --page: 64rem;
+  --prose: 42rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --text: #f2f2f7;
-    --muted: #c7c7cc;
-    --accent: #7fd197;
-    --card: #1c1c1e;
-    --line: #3a3a3c;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: 1rem;
 }
-
-* { box-sizing: border-box; }
-
-html { font-size: 100%; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
+  overflow-wrap: break-word; /* Long words and email addresses wrap instead of running off narrow screens. */
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body, .features li, .theme button { transition: background-color 0.2s, color 0.2s; }
+}
+
+img { max-inline-size: 100%; block-size: auto; }
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.25rem; margin-block: 2rem 0.5rem; }
+h2 { font-size: 1.6rem; margin-block: 2.5rem 0.5rem; }
+h3 { font-size: 1.2rem; margin-block: 1.5rem 0.25rem; }
+p, li { text-wrap: pretty; }
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+a:hover { text-decoration-thickness: 0.15em; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  inline-size: min(100% - 2.5rem, var(--page));
+  margin-inline: auto;
+}
+
+.prose { max-inline-size: var(--prose); }
+
+/* Skip link: hidden until it gets keyboard focus. */
 .skip {
   position: absolute;
-  left: -999rem;
-}
-.skip:focus {
-  left: 1rem;
-  top: 1rem;
+  inset-inline-start: 1rem;
+  inset-block-start: -10rem;
   padding: 0.75rem 1rem;
-  background: var(--card);
-  z-index: 1;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0.5rem;
+  z-index: 10;
 }
+.skip:focus { inset-block-start: 1rem; }
 
-header, main, footer {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
+/* ---------- Header ---------- */
 
-header {
+.site-header { border-block-end: 1px solid var(--line); }
+
+.site-header .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--text);
   text-decoration: none;
 }
-.brand img { width: 2.25rem; height: 2.25rem; border-radius: 22%; }
+.brand img { inline-size: 2.25rem; block-size: 2.25rem; border-radius: 22%; }
 
-nav ul {
+.site-nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
@@ -82,79 +126,192 @@ nav ul {
   padding: 0;
   list-style: none;
 }
-nav a {
+.site-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-block-size: 2.75rem;
 }
-nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 0.15em; }
+/* The current page is bold with a thick underline, not just a different color. */
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 0.18em;
+}
 
-a { color: var(--accent); text-underline-offset: 0.15em; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+/* Light / Dark / Auto switch. Shown only when JavaScript is on (it needs it to work). */
+.theme { display: none; }
+.js .theme {
+  display: inline-flex;
+  flex-wrap: wrap; /* At very large text sizes the three buttons wrap rather than run off the screen. */
+  max-inline-size: 100%;
+  padding: 0.2rem;
+  gap: 0.2rem;
+  border-radius: 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.theme button {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.theme button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
 
-h1, h2, h3 { line-height: 1.25; }
-h1 { font-size: 2rem; margin: 2rem 0 0.5rem; }
-h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; }
-h3 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
-
-.lede { font-size: 1.3rem; color: var(--muted); margin-top: 0; }
+/* ---------- Home ---------- */
 
 .hero {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 1.5rem;
-  margin: 2.5rem 0 1rem;
+  gap: 1.25rem 2rem;
+  margin-block: 3rem 1rem;
 }
-.hero img { width: 7rem; height: 7rem; border-radius: 22%; }
-.hero h1 { margin: 0; }
+.hero img {
+  inline-size: clamp(5.5rem, 18vw, 10rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.15);
+}
+.hero h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); }
+.hero > div { min-inline-size: 0; }
 .hero .lede { margin: 0.25rem 0 0; }
 
+/* On narrow screens, or with very large text, the icon sits above the title.
+   A container query measures the page in rem, so it also reacts to text size. */
+@container (inline-size < 30rem) {
+  .hero { grid-template-columns: 1fr; }
+}
+
+.lede { font-size: 1.3rem; color: var(--muted); }
+
 .status {
-  display: inline-block;
-  padding: 0.6rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
   font-weight: 600;
 }
 
-.features { padding: 0; list-style: none; }
-.features li {
-  padding: 1rem 1.25rem;
-  margin: 0.75rem 0;
-  border-radius: 1rem;
-  background: var(--card);
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
 }
-.features strong { display: block; font-size: 1.15rem; }
+.features li {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.features h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.features p { margin: 0; }
 
 .note {
+  max-inline-size: var(--prose);
   padding: 1rem 1.25rem;
-  border-left: 4px solid var(--accent);
-  background: var(--card);
+  border-inline-start: 4px solid var(--accent);
   border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--surface);
 }
 
-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-th, td { text-align: left; vertical-align: top; padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--line); }
-th { font-weight: 700; }
+/* ---------- Support: questions that open and close ---------- */
 
-/* At large text sizes or on narrow screens, each table row becomes a stacked card. */
-@media (max-width: 40em) {
+.faq { max-inline-size: var(--prose); }
+
+.faq details {
+  border-block-end: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.85rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* A plus that turns into a minus, so open and closed differ by shape, not color. */
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin-block: 0 1rem; }
+
+/* ---------- Privacy table ---------- */
+
+main { container-type: inline-size; }
+
+table { inline-size: 100%; border-collapse: collapse; margin-block: 1rem; }
+th, td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.75rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+/* When the page is narrow (phones, or very large text), each row becomes a stacked card. */
+@container (inline-size < 38rem) {
   table, thead, tbody, tr, th, td { display: block; }
-  thead { position: absolute; left: -999rem; }
-  tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
-  td { border: 0; padding: 0.25rem 0; }
-  td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--muted); }
+  thead { position: absolute; inset-inline-start: -999rem; }
+  tr { padding-block: 0.75rem; border-block-end: 1px solid var(--line); }
+  td { border: 0; padding: 0.2rem 0; }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 700;
+    color: var(--muted);
+  }
 }
 
 .updated { color: var(--muted); }
 
-footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  padding-bottom: 2.5rem;
-  border-top: 1px solid var(--line);
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-block-start: 3rem;
+  border-block-start: 1px solid var(--line);
   color: var(--muted);
   font-size: 1rem;
 }
-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.site-footer .wrap { padding-block: 1.25rem 2.5rem; }
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.site-footer li { max-inline-size: 100%; }
+.site-footer a { display: inline-flex; align-items: center; min-block-size: 2.75rem; overflow-wrap: anywhere; }
+.site-footer p { margin: 0.25rem 0; }
+
+@media print {
+  .site-header nav, .theme, .skip { display: none !important; }
+  body { background: #fff; color: #000; }
+}

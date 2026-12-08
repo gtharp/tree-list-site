@@ -5,119 +5,177 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Treelist</title>
   <meta name="description" content="Treelist's privacy policy. No account, no tracking, and your trees stay with you.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tree-list.com/privacy/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Apply a saved Light or Dark choice before the page draws, so it doesn't flash.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+    document.documentElement.classList.add("js");
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="/"><img src="/favicon.png" alt="">Treelist</a>
-    <nav aria-label="Main">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="36" height="36">Treelist</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/" aria-current="page">Privacy</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Appearance">
+        <button type="button" value="auto" aria-pressed="true">Auto</button>
+        <button type="button" value="light" aria-pressed="false">Light</button>
+        <button type="button" value="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective December 7, 2026</p>
+
+      <p class="lede">Treelist is a private tree journal. Your trees, photos, notes and locations belong to you. We don't collect them, we can't see them, and we never sell or share them.</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li><strong>No account.</strong> You don't sign up or sign in.</li>
+        <li><strong>No tracking.</strong> Treelist has no ads, no analytics, no crash-reporting services and no third-party code that tracks you.</li>
+        <li><strong>Your data stays with you.</strong> Everything you log is stored on your iPhone. If you turn on iCloud, it's also kept in your own private iCloud account, which we can't read.</li>
+        <li><strong>One optional lookup.</strong> To suggest trees that grow near you, Treelist sends iNaturalist a rough area about 10 km (6 miles) across. It never sends your exact location, and you can turn this off.</li>
+      </ul>
+
+      <h2>What Treelist stores, and where</h2>
+      <p>When you log a tree, Treelist saves what you enter: the tree's name or ID status, the date, where it is, photos, notes, journal entries and saved places. This is stored:</p>
+      <ul>
+        <li><strong>On your iPhone,</strong> inside Treelist.</li>
+        <li><strong>In your iCloud account, if you choose.</strong> Treelist asks once whether to use iCloud, and it's off until you say yes. You can change this any time in Treelist's Settings. iCloud data is kept in your private iCloud database under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We have no access to it.</li>
+      </ul>
+      <p>We, the developer, never receive any of it.</p>
+      <p>When Treelist saves a photo, it removes the location and camera details stored inside the photo file. The tree's own location is kept separately, in your log.</p>
+
+      <h2>Permissions Treelist asks for</h2>
+      <p>Each permission is optional. Treelist still works if you say no.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Permission</th><th scope="col">Why</th><th scope="col">Where the data goes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Permission"><strong>Location</strong> (while using the app)</td>
+            <td data-label="Why">Records where you log each tree, shows trees on the map, and suggests the name of a saved spot when you're near it.</td>
+            <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
+          </tr>
+          <tr>
+            <td data-label="Permission"><strong>Camera</strong></td>
+            <td data-label="Why">Lets you photograph a tree when you log it.</td>
+            <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
+          </tr>
+          <tr>
+            <td data-label="Permission"><strong>Photos</strong></td>
+            <td data-label="Why">Lets you add photos you've already taken. Treelist only sees the photos you pick.</td>
+            <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
+          </tr>
+          <tr>
+            <td data-label="Permission"><strong>Notifications</strong></td>
+            <td data-label="Why">Seasonal reminders you set up, such as when to check a tree for flowers or fruit.</td>
+            <td data-label="Where the data goes">The reminders are set up on your iPhone. Nothing is sent to us.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>The only information Treelist sends over the internet</h2>
+
+      <h3>"Likely trees near you" (optional)</h3>
+      <p>To show which trees are recorded near you, Treelist asks <a href="https://www.inaturalist.org">iNaturalist</a> for a count of species in your area. The request includes only:</p>
+      <ul>
+        <li>the center of the roughly 10 km (6 mile) square you're in, not your exact location, and</li>
+        <li>the scientific IDs of the tree species in Treelist.</li>
+      </ul>
+      <p>It doesn't include your name, your trees, your photos, or any ID for you or your iPhone. The result is saved on your iPhone for 30 days, so the same area isn't looked up again. Like any website, iNaturalist receives your internet (IP) address when the request is made. Its handling of that is covered by <a href="https://www.inaturalist.org/pages/privacy">iNaturalist's privacy policy</a>.</p>
+      <p>You can turn this off in Treelist's <strong>Settings → Likely Trees → Look Up Trees Near You</strong>.</p>
+
+      <h3>Maps</h3>
+      <p>Treelist's maps come from Apple Maps. Showing a map loads map images from Apple, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Your tree pins are drawn on your iPhone and aren't sent to Apple.</p>
+
+      <h3>Siri and iPhone Search</h3>
+      <p>If you log trees by voice, Siri handles your request under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Your trees can appear in iPhone Search; that index is kept on your iPhone. Nothing is sent to us.</p>
+
+      <h3>Links you tap</h3>
+      <p>Research links (such as Wikipedia, Google, or a species page on iNaturalist) and the "Share on iNaturalist" link open only when you tap them. They send only a species name, or nothing at all. What happens on those websites is covered by their own privacy policies.</p>
+
+      <h2>Exporting and sharing</h2>
+      <p>You can export your trees, journal or photos as a file. Treelist only creates the file when you ask, and you choose where it goes (for example Files, Mail or AirDrop). Treelist doesn't send it anywhere on its own.</p>
+
+      <h2>Deleting your data</h2>
+      <ul>
+        <li><strong>Delete a tree, photo or journal entry</strong> from inside the app.</li>
+        <li><strong>Delete everything</strong> by deleting the Treelist app from your iPhone. If you use iCloud, also open your iPhone's Settings, tap your name, then iCloud, then Storage (it may say Manage Storage), choose Treelist and delete its data.</li>
+      </ul>
+      <p>Since we never receive your data, there's nothing for us to delete on our side.</p>
+
+      <h2>Children</h2>
+      <p>Treelist is suitable for all ages and doesn't collect personal information from anyone, including children.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If Treelist ever changes how it handles data, we'll update this page and the date at the top before the change takes effect. If a change would mean sending more of your information anywhere, the app will ask you first.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy? Email <a href="mailto:support@tree-list.com">support@tree-list.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/support/">Support</a></li>
-        <li><a href="/privacy/" aria-current="page">Privacy</a></li>
+        <li><a href="mailto:support@tree-list.com">support@tree-list.com</a></li>
       </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <h1>Privacy Policy</h1>
-    <p class="updated">Effective December 7, 2026</p>
-
-    <p class="lede">Treelist is a private tree journal. Your trees, photos, notes and locations belong to you. We don't collect them, we can't see them, and we never sell or share them.</p>
-
-    <h2>The short version</h2>
-    <ul>
-      <li><strong>No account.</strong> You don't sign up or sign in.</li>
-      <li><strong>No tracking.</strong> Treelist has no ads, no analytics, no crash-reporting services and no third-party code that tracks you.</li>
-      <li><strong>Your data stays with you.</strong> Everything you log is stored on your iPhone. If you turn on iCloud, it's also kept in your own private iCloud account, which we can't read.</li>
-      <li><strong>One optional lookup.</strong> To suggest trees that grow near you, Treelist sends iNaturalist a rough area about 10 km (6 miles) across. It never sends your exact location, and you can turn this off.</li>
-    </ul>
-
-    <h2>What Treelist stores, and where</h2>
-    <p>When you log a tree, Treelist saves what you enter: the tree's name or ID status, the date, where it is, photos, notes, journal entries and saved places. This is stored:</p>
-    <ul>
-      <li><strong>On your iPhone,</strong> inside Treelist.</li>
-      <li><strong>In your iCloud account, if you choose.</strong> Treelist asks once whether to use iCloud, and it's off until you say yes. You can change this any time in Treelist's Settings. iCloud data is kept in your private iCloud database under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We have no access to it.</li>
-    </ul>
-    <p>We, the developer, never receive any of it.</p>
-    <p>When Treelist saves a photo, it removes the location and camera details stored inside the photo file. The tree's own location is kept separately, in your log.</p>
-
-    <h2>Permissions Treelist asks for</h2>
-    <p>Each permission is optional. Treelist still works if you say no.</p>
-    <table>
-      <thead>
-        <tr><th scope="col">Permission</th><th scope="col">Why</th><th scope="col">Where the data goes</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Permission"><strong>Location</strong> (while using the app)</td>
-          <td data-label="Why">Records where you log each tree, shows trees on the map, and suggests the name of a saved spot when you're near it.</td>
-          <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
-        </tr>
-        <tr>
-          <td data-label="Permission"><strong>Camera</strong></td>
-          <td data-label="Why">Lets you photograph a tree when you log it.</td>
-          <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
-        </tr>
-        <tr>
-          <td data-label="Permission"><strong>Photos</strong></td>
-          <td data-label="Why">Lets you add photos you've already taken. Treelist only sees the photos you pick.</td>
-          <td data-label="Where the data goes">Stays on your iPhone (and your iCloud, if on).</td>
-        </tr>
-        <tr>
-          <td data-label="Permission"><strong>Notifications</strong></td>
-          <td data-label="Why">Seasonal reminders you set up, such as when to check a tree for flowers or fruit.</td>
-          <td data-label="Where the data goes">The reminders are set up on your iPhone. Nothing is sent to us.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>The only information Treelist sends over the internet</h2>
-
-    <h3>"Likely trees near you" (optional)</h3>
-    <p>To show which trees are recorded near you, Treelist asks <a href="https://www.inaturalist.org">iNaturalist</a> for a count of species in your area. The request includes only:</p>
-    <ul>
-      <li>the center of the roughly 10 km (6 mile) square you're in, not your exact location, and</li>
-      <li>the scientific IDs of the tree species in Treelist.</li>
-    </ul>
-    <p>It doesn't include your name, your trees, your photos, or any ID for you or your iPhone. The result is saved on your iPhone for 30 days, so the same area isn't looked up again. Like any website, iNaturalist receives your internet (IP) address when the request is made. Its handling of that is covered by <a href="https://www.inaturalist.org/pages/privacy">iNaturalist's privacy policy</a>.</p>
-    <p>You can turn this off in Treelist's <strong>Settings → Likely Trees → Look Up Trees Near You</strong>.</p>
-
-    <h3>Maps</h3>
-    <p>Treelist's maps come from Apple Maps. Showing a map loads map images from Apple, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Your tree pins are drawn on your iPhone and aren't sent to Apple.</p>
-
-    <h3>Siri and iPhone Search</h3>
-    <p>If you log trees by voice, Siri handles your request under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Your trees can appear in iPhone Search; that index is kept on your iPhone. Nothing is sent to us.</p>
-
-    <h3>Links you tap</h3>
-    <p>Research links (such as Wikipedia, Google, or a species page on iNaturalist) and the "Share on iNaturalist" link open only when you tap them. They send only a species name, or nothing at all. What happens on those websites is covered by their own privacy policies.</p>
-
-    <h2>Exporting and sharing</h2>
-    <p>You can export your trees, journal or photos as a file. Treelist only creates the file when you ask, and you choose where it goes (for example Files, Mail or AirDrop). Treelist doesn't send it anywhere on its own.</p>
-
-    <h2>Deleting your data</h2>
-    <ul>
-      <li><strong>Delete a tree, photo or journal entry</strong> from inside the app.</li>
-      <li><strong>Delete everything</strong> by deleting the Treelist app from your iPhone. If you use iCloud, also open your iPhone's Settings, tap your name, then iCloud, then Storage (it may say Manage Storage), choose Treelist and delete its data.</li>
-    </ul>
-    <p>Since we never receive your data, there's nothing for us to delete on our side.</p>
-
-    <h2>Children</h2>
-    <p>Treelist is suitable for all ages and doesn't collect personal information from anyone, including children.</p>
-
-    <h2>Changes to this policy</h2>
-    <p>If Treelist ever changes how it handles data, we'll update this page and the date at the top before the change takes effect. If a change would mean sending more of your information anywhere, the app will ask you first.</p>
-
-    <h2>Contact</h2>
-    <p>Questions about privacy? Email <a href="mailto:support@tree-list.com">support@tree-list.com</a>.</p>
-  </main>
-
-  <footer>
-    <p><a href="/">Home</a> · <a href="/support/">Support</a> · <a href="mailto:support@tree-list.com">support@tree-list.com</a></p>
-    <p>© 2026 Treelist. iPhone, iCloud and Siri are trademarks of Apple Inc.</p>
+      <p>© 2026 Treelist. iPhone, iCloud and Siri are trademarks of Apple Inc.</p>
+    </div>
   </footer>
+
+  <script>
+    // Light / Dark / Auto switch. "Auto" follows the device's appearance setting.
+    (() => {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme button");
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const metaDefaults = [...metas].map((meta) => meta.content);
+
+      const show = (choice) => {
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === choice)));
+        metas.forEach((meta, i) => {
+          meta.content = choice === "auto" ? metaDefaults[i] : choice === "dark" ? "#000000" : "#ffffff";
+        });
+      };
+
+      const choose = (choice) => {
+        if (choice === "auto") delete root.dataset.theme;
+        else root.dataset.theme = choice;
+        try {
+          if (choice === "auto") localStorage.removeItem("theme");
+          else localStorage.setItem("theme", choice);
+        } catch {}
+        show(choice);
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => choose(button.value)));
+      show(root.dataset.theme ?? "auto");
+    })();
+  </script>
 </body>
 </html>

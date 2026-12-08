@@ -5,58 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support · Treelist</title>
   <meta name="description" content="Help with Treelist, the private tree journal for iPhone.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tree-list.com/support/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Apply a saved Light or Dark choice before the page draws, so it doesn't flash.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+    document.documentElement.classList.add("js");
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="/"><img src="/favicon.png" alt="">Treelist</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/support/" aria-current="page">Support</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
-    </nav>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="36" height="36">Treelist</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/support/" aria-current="page">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Appearance">
+        <button type="button" value="auto" aria-pressed="true">Auto</button>
+        <button type="button" value="light" aria-pressed="false">Light</button>
+        <button type="button" value="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
-    <h1>Support</h1>
-    <p class="lede">Questions, problems or ideas? We're glad to help.</p>
+  <main id="main" class="wrap">
+    <div class="prose">
+      <h1>Support</h1>
+      <p class="lede">Questions, problems or ideas? We're glad to help.</p>
 
-    <p class="note">Email <a href="mailto:support@tree-list.com">support@tree-list.com</a>. Please include your iPhone model, your iOS version and the Treelist version (in Treelist's Settings, under About).</p>
+      <p class="note">Email <a href="mailto:support@tree-list.com">support@tree-list.com</a>. Please include your iPhone model, your iOS version and the Treelist version (in Treelist's Settings, under About).</p>
 
-    <p>Treelist also has a How To section in its Settings.</p>
+      <p>Treelist also has a How To section in its Settings.</p>
 
-    <h2>Common questions</h2>
+      <h2>Common questions</h2>
+    </div>
 
-    <h3>How do I log a tree?</h3>
-    <p>Open the Log tab, stand close to the tree, and tap it in the list of likely trees, or search for it by name. If you're standing back from it, tap Adjust Location and move the map until the pin is on the tree.</p>
-
-    <h3>I'm not sure what kind of tree it is.</h3>
-    <p>Log it anyway. You can save it as a group, like "Oak ?", or as one of two guesses. It goes in your Needs ID list. When you're sure, open the tree and tap Confirm Species. Only confirmed species count toward your life list.</p>
-
-    <h3>Why doesn't a tree show up in the likely list?</h3>
-    <p>The likely list shows trees that people have recorded near you on iNaturalist. You can still find any tree by searching for it. If you're offline, or the lookup is turned off, Treelist shows its regular tree list instead.</p>
-
-    <h3>Can I use Treelist on my iPad too?</h3>
-    <p>Yes. Turn on iCloud in Treelist's Settings on both devices, signed in to the same Apple Account, and your trees stay in step.</p>
-
-    <h3>How do I back up my trees?</h3>
-    <p>Turn on iCloud in Treelist's Settings to keep a copy in your own iCloud. You can also export everything as a spreadsheet, and your photos as a ZIP file, from the Export menu.</p>
-
-    <h3>Can I log a tree with Siri?</h3>
-    <p>Yes. Say "Log a cedar elm in Treelist" (or any tree), and it's saved where you're standing. Afterward you can say "I hugged it", "Add a note" or "Undo my last tree".</p>
-
-    <h3>How do I delete my data?</h3>
-    <p>You can delete any tree, photo or journal entry in the app. To delete everything, delete the app. If you use iCloud, also delete Treelist's data in your iPhone's Settings, under your name, then iCloud, then Storage. See the <a href="/privacy/">privacy policy</a> for details.</p>
+    <div class="faq">
+      <details>
+        <summary>How do I log a tree?</summary>
+        <p>Open the Log tab, stand close to the tree, and tap it in the list of likely trees, or search for it by name. If you're standing back from it, tap Adjust Location and move the map until the pin is on the tree.</p>
+      </details>
+      <details>
+        <summary>I'm not sure what kind of tree it is.</summary>
+        <p>Log it anyway. You can save it as a group, like "Oak ?", or as one of two guesses. It goes in your Needs ID list. When you're sure, open the tree and tap Confirm Species. Only confirmed species count toward your life list.</p>
+      </details>
+      <details>
+        <summary>Why doesn't a tree show up in the likely list?</summary>
+        <p>The likely list shows trees that people have recorded near you on iNaturalist. You can still find any tree by searching for it. If you're offline, or the lookup is turned off, Treelist shows its regular tree list instead.</p>
+      </details>
+      <details>
+        <summary>Can I use Treelist on my iPad too?</summary>
+        <p>Yes. Turn on iCloud in Treelist's Settings on both devices, signed in to the same Apple Account, and your trees stay in step.</p>
+      </details>
+      <details>
+        <summary>How do I back up my trees?</summary>
+        <p>Turn on iCloud in Treelist's Settings to keep a copy in your own iCloud. You can also export everything as a spreadsheet, and your photos as a ZIP file, from the Export menu.</p>
+      </details>
+      <details>
+        <summary>Can I log a tree with Siri?</summary>
+        <p>Yes. Say "Log a cedar elm in Treelist" (or any tree), and it's saved where you're standing. Afterward you can say "I hugged it", "Add a note" or "Undo my last tree".</p>
+      </details>
+      <details>
+        <summary>How do I delete my data?</summary>
+        <p>You can delete any tree, photo or journal entry in the app. To delete everything, delete the app. If you use iCloud, also delete Treelist's data in your iPhone's Settings, under your name, then iCloud, then Storage. See the <a href="/privacy/">privacy policy</a> for details.</p>
+      </details>
+    </div>
   </main>
 
-  <footer>
-    <p><a href="/">Home</a> · <a href="/privacy/">Privacy Policy</a> · <a href="mailto:support@tree-list.com">support@tree-list.com</a></p>
-    <p>© 2026 Treelist. iPhone, iPad, iCloud and Siri are trademarks of Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="mailto:support@tree-list.com">support@tree-list.com</a></li>
+      </ul>
+      <p>© 2026 Treelist. iPhone, iPad, iCloud and Siri are trademarks of Apple Inc.</p>
+    </div>
   </footer>
+
+  <script>
+    // Light / Dark / Auto switch. "Auto" follows the device's appearance setting.
+    (() => {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme button");
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const metaDefaults = [...metas].map((meta) => meta.content);
+
+      const show = (choice) => {
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === choice)));
+        metas.forEach((meta, i) => {
+          meta.content = choice === "auto" ? metaDefaults[i] : choice === "dark" ? "#000000" : "#ffffff";
+        });
+      };
+
+      const choose = (choice) => {
+        if (choice === "auto") delete root.dataset.theme;
+        else root.dataset.theme = choice;
+        try {
+          if (choice === "auto") localStorage.removeItem("theme");
+          else localStorage.setItem("theme", choice);
+        } catch {}
+        show(choice);
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => choose(button.value)));
+      show(root.dataset.theme ?? "auto");
+    })();
+  </script>
 </body>
 </html>

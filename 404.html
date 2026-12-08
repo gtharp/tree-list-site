@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Treelist</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Apply a saved Light or Dark choice before the page draws, so it doesn't flash.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="36" height="36">Treelist</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Appearance">
+        <button type="button" value="auto" aria-pressed="true">Auto</button>
+        <button type="button" value="light" aria-pressed="false">Light</button>
+        <button type="button" value="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+      <h1>Page not found</h1>
+      <p class="lede">That page doesn't exist, or it has moved.</p>
+      <p><a href="/">Go to the Treelist home page</a>, or try <a href="/support/">Support</a> or the <a href="/privacy/">Privacy Policy</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="mailto:support@tree-list.com">support@tree-list.com</a></li>
+      </ul>
+      <p>© 2026 Treelist. iPhone, iCloud and Siri are trademarks of Apple Inc.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Light / Dark / Auto switch. "Auto" follows the device's appearance setting.
+    (() => {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme button");
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const metaDefaults = [...metas].map((meta) => meta.content);
+
+      const show = (choice) => {
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === choice)));
+        metas.forEach((meta, i) => {
+          meta.content = choice === "auto" ? metaDefaults[i] : choice === "dark" ? "#000000" : "#ffffff";
+        });
+      };
+
+      const choose = (choice) => {
+        if (choice === "auto") delete root.dataset.theme;
+        else root.dataset.theme = choice;
+        try {
+          if (choice === "auto") localStorage.removeItem("theme");
+          else localStorage.setItem("theme", choice);
+        } catch {}
+        show(choice);
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => choose(button.value)));
+      show(root.dataset.theme ?? "auto");
+    })();
+  </script>
+</body>
+</html>
