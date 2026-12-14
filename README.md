@@ -29,13 +29,13 @@ CNAME                Custom domain for GitHub Pages
 .nojekyll            Serve files as-is (no Jekyll processing)
 ```
 
-- **Light and dark mode.** The site follows the device's appearance. The **Auto / Light / Dark** switch in the header overrides it and remembers the choice in the browser (`localStorage`). A small script in each page's `<head>` applies the saved choice before the page draws, so there's no flash. Colors use the CSS `light-dark()` function.
+- **Light and dark mode.** The site follows the device's light or dark appearance automatically; there's no switch. Colors use the CSS `light-dark()` function.
 - **Phones and computers.** Layouts use flexible grids and container queries, so they adapt to any screen width. The privacy table becomes stacked cards on narrow screens.
-- **Accessibility.** Sizes are in `rem` and `em`, so the browser's text size setting scales everything. Links and buttons are at least 44 points tall. There's a skip link and visible focus outlines. Status is never shown by color alone. Without JavaScript, everything works except the appearance switch, which is hidden.
+- **Accessibility.** Sizes are in `rem` and `em`, so the browser's text size setting scales everything. Links and buttons are at least 44 points tall. There's a skip link and visible focus outlines. Status is never shown by color alone. The site works without JavaScript.
 
 ### Editing
 
-The header, footer and appearance script are repeated in each page. If you change one, change them all.
+The header and footer are repeated in each page. If you change one, change them all.
 
 To preview locally, run this from the repo folder, then open http://localhost:8000:
 
